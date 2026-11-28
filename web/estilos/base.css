@@ -43,7 +43,7 @@ body {
 }
 
 .boton {
-    background-color: blue;
+    background-color: teal;
     color: white;
     border: thin black solid;
 }
@@ -64,7 +64,7 @@ body {
 }
 
 .boton:hover {
-    background-color: cyan;
+    background-color: lightgreen;
     color: black;
 }
 

@@ -13,7 +13,7 @@ function paginaError(string $mensaje)
     echo "<a href='/index.php'>Ir a la pagina principal</a>\n";
     finCuerpo();
 }
-function inicioCabecera(string $titulo)
+function inicioCabecera(string $titulo, string $colorFondo = "#A5D6A7", string $colorTexto = "#1B5E20")
 {
 ?>
     <!DOCTYPE html>
@@ -35,6 +35,16 @@ your domain and delete these references -->
         <link rel="shortcut icon" href="/favicon.ico">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="stylesheet" type="text/css" href="/estilos/base.css">
+        <!--Se le aplican estilos aparte para el color del fondo y del texto-->
+        <style>
+            * {
+                color: <?php echo $colorTexto ?>;
+            }
+            
+            #documento {
+                background-color: <?php echo $colorFondo ?>;
+            }
+        </style>
     <?php
 }
 function finCabecera()

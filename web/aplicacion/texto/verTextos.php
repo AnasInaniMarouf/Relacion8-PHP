@@ -19,17 +19,20 @@ $barra = [
     ]
 ];
 
-if(!isset($_SESSION["RegistroTextos"])) {
+session_start();    //se inicia la sesion para recoger los datos
+
+if(!isset($_SESSION["RegistroTextos"])) {   //si no existe el registroTextos se crea
     $_SESSION["RegistroTextos"] = [];
 }
 
-$textos = $_SESSION["RegistroTextos"];
+$textos = $_SESSION["RegistroTextos"];  //aray que se usara mas adelante para mostrar los textos registrados en el textarea
 
+//si se pulsa el boton registrar
 if(isset($_POST["registrar"])) {
-    $texto = $_POST["textoRegistro"];
+    $texto = $_POST["textoRegistro"];   //obtiene lo que haya dentro del input
 
-    if($texto != "") {
-        $_SESSION["RegistroTextos"][] = registraTexto($texto);
+    if($texto != "") {  //si no se escribe nada no se crea un registro
+        $_SESSION["RegistroTextos"][] = registraTexto($texto);  //se crea un nuevo registro y se añade a la ultima posicion de la sesion
         $textos = $_SESSION["RegistroTextos"];
     }
 }
@@ -66,7 +69,7 @@ function formulario(array $textos) {
     <h3>Textos Registrados</h3>
     <textarea name="" cols="40" rows="7" placeholder="Los registros de textos apareceran aqui"><?php 
         foreach($textos as $registroTexto) {
-            echo $registroTexto;
+            echo $registroTexto . "\n";
         }
     ?></textarea>
 <?php

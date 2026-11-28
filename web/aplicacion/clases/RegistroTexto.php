@@ -6,11 +6,11 @@ class RegistroTexto {
 
     public function __construct(string $texto) {
         $this->_texto = $texto;
-        $_hora = new DateTime("now");
+        $this->_hora = new DateTime("now");
     }
 
     public function __toString(): string {
-        return $this->_texto . " (" . $this->_hora->format("H:M:S") . ")";
+        return $this->_texto . " (" . $this->_hora->format("H:i:s") . ")";
     }
 
     public function getTexto(): string {
