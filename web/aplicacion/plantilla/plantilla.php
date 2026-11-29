@@ -2,7 +2,7 @@
 function paginaError(string $mensaje)
 {
     header("HTTP/1.0 404 $mensaje");
-    inicioCabecera("PRACTICA 1");
+    inicioCabecera("PRACTICA 8");
     finCabecera();
     inicioCuerpo("ERROR", []);
     echo "<br />\n";
@@ -40,7 +40,7 @@ your domain and delete these references -->
             * {
                 color: <?php echo $colorTexto ?>;
             }
-            
+
             #documento {
                 background-color: <?php echo $colorFondo ?>;
             }
@@ -67,8 +67,12 @@ function inicioCuerpo(string $cabecera, array $ubicacion = [])
                     <?php echo $cabecera; ?>
                 </h1>
             </header>
-            
+            <!--Para que muestre el usuario en todas las paginas-->
             <div id="barraLogin">
+                <?php if (isset($acceso) && $acceso->hayUsuario()){ ?>
+                    <label>Usuario: <strong><?php echo $acceso->getNombre(); ?></strong></label>
+                    <button class="boton"><a href="/aplicacion/acceso/logout.php">Cerrar sesión</a></button>
+                <?php } ?>
             </div>
             <div id="barraMenu">
                 <ul>

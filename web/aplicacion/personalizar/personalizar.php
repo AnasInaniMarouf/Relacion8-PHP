@@ -18,6 +18,18 @@ $barra = [
     ]
 ];
 
+//si no hay ningun usuario logeado
+if(!$acceso->hayUsuario()) {
+    header("location: /aplicacion/relacion8/index.php");    //se le lleva al index para el login
+    exit;
+}
+
+//si el usuario esta validado pero no tiene el permiso 1 se muestra la pagina de error
+if(!$acceso->puedePermiso(1)) {
+    paginaError("No tiene permiso para acceder a esta pagina");
+    exit;
+}
+
 //si no estan creadas las cookies de los colores se crean asignandolas colores
 if(!isset($_COOKIE["colorFondo"])) {
     setcookie("colorFondo", "#A5D6A7", time() + 3600);

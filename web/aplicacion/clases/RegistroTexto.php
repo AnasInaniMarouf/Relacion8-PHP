@@ -20,4 +20,13 @@ class RegistroTexto {
     public function getHora(): DateTime {
         return $this->_hora;
     }
+
+    //desactivar sobrecarga dinamica de propiedades
+    public function __isset(mixed $nombre):bool {
+        throw new Exception("No se puede acceder a $nombre");
+    }
+
+    public function __set(mixed $nombre, $valor) {
+        throw new Exception("No se puede acceder a la variable $nombre");
+    }
 }

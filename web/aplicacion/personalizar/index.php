@@ -18,6 +18,11 @@ $barra = [
     ]
 ];
 
+//si no hay ningun usuario logeado
+if(!$acceso->hayUsuario()) {
+    header("location: /aplicacion/relacion8/index.php");    //se le lleva al index para el login
+    exit;
+}
 
 //si estan creadas las cookies de los colores se le asignan a las variables para mas tarde cambiarlas en la plantilla
 if(isset($_COOKIE["colorFondo"])) $colorFondo = $_COOKIE["colorFondo"];
