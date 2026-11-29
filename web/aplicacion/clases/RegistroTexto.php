@@ -6,11 +6,11 @@ class RegistroTexto {
 
     public function __construct(string $texto) {
         $this->_texto = $texto;
-        $_hora = new DateTime("now");
+        $this->_hora = new DateTime("now");
     }
 
     public function __toString(): string {
-        return $this->_texto . " (" . $this->_hora->format("H:M:S") . ")";
+        return $this->_texto . " (" . $this->_hora->format("H:i:s") . ")";
     }
 
     public function getTexto(): string {
@@ -19,5 +19,14 @@ class RegistroTexto {
 
     public function getHora(): DateTime {
         return $this->_hora;
+    }
+
+    //desactivar sobrecarga dinamica de propiedades
+    public function __isset(mixed $nombre):bool {
+        throw new Exception("No se puede acceder a $nombre");
+    }
+
+    public function __set(mixed $nombre, $valor) {
+        throw new Exception("No se puede acceder a la variable $nombre");
     }
 }

@@ -18,17 +18,30 @@ $barra = [
     ]
 ];
 
-//si esta creada se aumenta el valor en 1
+//si no hay ningun usuario logeado
+if(!$acceso->hayUsuario()) {
+    header("location: /aplicacion/relacion8/index.php");    //se le lleva al index para el login
+    exit;
+}
+
+//si estan creadas las cookies de los colores se le asignan a las variables para mas tarde cambiarlas en la plantilla
+if(isset($_COOKIE["colorFondo"])) $colorFondo = $_COOKIE["colorFondo"];
+    else $colorFondo = "#A5D6A7";   //si no se le asignan los valores por defecto
+
+if(isset($_COOKIE["colorTexto"])) $colorTexto = $_COOKIE["colorTexto"];
+    else $colorTexto = "#1B5E20";
+
+//si esta creada la cookie del contador se aumenta el valor en 1
 if (isset($_COOKIE["contadorAccesoPagina"])) {
     setcookie("contadorAccesoPagina", ($_COOKIE["contadorAccesoPagina"]+1), time() + 3600);
-} else {    //si no esta creada la cookie se crea
+} else {    //si no esta creada se crea
     setcookie("contadorAccesoPagina", 2, time() + 3600);    //time() + 3600 para que expire en una hora la cookie
 }
 
 $cont = $_COOKIE["contadorAccesoPagina"] ?? 1;
 
 // Dibuja la plantilla de la vista
-inicioCabecera("Practica 8");
+inicioCabecera("Color", $colorFondo, $colorTexto);
 cabecera();
 finCabecera();
 
